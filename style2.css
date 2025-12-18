@@ -1,0 +1,346 @@
+/* 全域設定 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #111;
+    color: #f5f5f5;
+    min-height: 100vh;
+
+    /* 版面：aside / header / main / footer */
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "aside header"
+        "aside main"
+        "footer footer";
+}
+
+/* 手機版收合選單按鈕 */
+#menu-toggle {
+    display: none;
+}
+
+.menu-btn {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* 一、aside 區塊 */
+aside {
+    grid-area: aside;
+    background-color: #000;
+    border-right: 1px solid #333;
+    padding: 20px 15px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    font-size: 1.6rem;
+    margin-right: 8px;
+}
+
+.logo-text {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav li {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+nav .icon {
+    width: 20px;
+    text-align: center;
+    margin-right: 6px;
+}
+
+nav a {
+    color: #f5f5f5;
+    text-decoration: none;
+    transition: color 0.2s, padding-left 0.2s;
+}
+
+nav a:hover {
+    color: #ff6600;
+    padding-left: 3px;
+}
+
+/* 二、header 區塊：banner */
+header {
+    grid-area: header;
+}
+
+.banner{
+    position: relative;
+    height: 260px;
+    background: url("images/header.jpg") center center / cover no-repeat;
+}
+
+
+.header-tools {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.lang-switch a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.lang-switch a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.music-player audio {
+    width: 220px;
+    max-width: 60vw;
+}
+
+/* 三、main 區塊 */
+main {
+    grid-area: main;
+    background-color: #141414;
+    padding: 25px 35px 40px 35px;
+}
+
+/* article：H1 + content（照題目指定） */
+article h1 {
+    font-size: 1.6rem;      
+    color: #666699;         
+    margin-bottom: 12px;
+}
+
+article .content {
+    font-size: 1.1rem;      
+    color: #7a7a52;         
+    line-height: 1.8;
+    max-width: 800px;
+    margin-bottom: 30px;
+}
+
+article .content p + p {
+    margin-top: 10px;
+}
+
+/* section1 卡片：每列最多三個，超過換行 */
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.section1{
+    width: 30%;
+    float: left;
+    margin: 1.5%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* section1 裡的 H2（產品名稱） */
+.section1 h2 {
+    font-size: 1.25rem;     
+    color: #ff6600;         
+    margin-bottom: 10px;
+}
+
+/* section1 圖片 */
+.section1 img {
+    width: 100%;
+    display: block;
+    border-radius: 4px;
+}
+
+/* 圖片與價格之間虛線 */
+.divider {
+    border-bottom: 1px dotted #666;
+    margin: 10px 0;
+}
+
+/* 價格文字 */
+.section1 .price {
+    font-size: 1.25rem;     
+    color: #0099cc;         
+    text-align: right;
+}
+
+/* 四、footer 區塊 */
+footer {
+    grid-area: footer;
+    background-color: #000;
+    color: #ccc;
+    border-top: 1px solid #333;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+}
+
+footer a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #ff6600;
+}
+
+/* 手機版 RWD */
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "header"
+            "aside"
+            "main"
+            "footer";
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    aside {
+        position: fixed;
+        top: 0;
+        left: -240px;
+        width: 220px;
+        height: 100vh;
+        z-index: 998;
+        transition: left 0.25s;
+    }
+
+    /* 勾選時 aside 滑出 */
+    #menu-toggle:checked ~ aside {
+        left: 0;
+    }
+
+    main {
+        padding: 20px 15px 30px 15px;
+    }
+
+    .product-grid {
+        flex-direction: column;
+    }
+
+    .section1 {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .banner-text {
+        left: 20px;
+        right: 20px;
+    }
+
+    .music-player audio {
+        width: 180px;
+    }
+}
+
+.product-area::after{
+    content:"";
+    display:block;
+    clear:both;
+}
+
+header .banner h1{
+    color: #ffffff !important;
+    font-size: 2.4rem !important;
+    font-weight: 800 !important;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.85) !important;
+    letter-spacing: 2px !important;
+
+    position: absolute !important;
+    top: 28px !important;
+    left: 40px !important;
+    margin: 0 !important;
+    z-index: 3 !important;
+}
+
+main .content,
+main .content p{
+    color: #e6e6e6 !important;   
+    font-size: 1.1rem !important;
+    line-height: 1.9 !important;
+}
+
+.sitemap-list{
+    list-style: none;
+    padding-left: 0;
+    margin-top: 30px;
+}
+
+.sitemap-list li{
+    margin-bottom: 12px;
+}
+
+.sitemap-list a{
+    color: #e6e6e6;
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+.sitemap-list a:hover{
+    color: #f4a261; 
+    text-decoration: underline;
+}
+
+.music-player{
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 50;
+}
+
+.music-player .music-btn{
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.music-player .music-btn:hover{
+  background: rgba(0,0,0,0.55);
+}
+
+.banner{ position: relative; }
